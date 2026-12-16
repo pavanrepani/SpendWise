@@ -4,14 +4,20 @@ const express = require("express");
 const connectDB = require("./config/db");
 const cors = require("cors");
 const app = express();
-const PORT = 5000;
-
+const PORT = process.env.PORT || 5000;
 // Middleware
 app.use(express.json());
 
-app.use(cors({
-    origin: "http://localhost:5173"
-}));
+
+const allowedOrigins = [
+    "http://localhost:5173",
+    process.env.CLIENT_URL
+  ].filter(Boolean);
+  
+  app.use(cors({
+    origin: allowedOrigins
+  }));
+  
 
 // Import routes
 const expenseRoutes = require("./routes/expenseRoutes");
